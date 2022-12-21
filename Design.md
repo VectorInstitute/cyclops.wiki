@@ -14,6 +14,23 @@ As part of the CyclOps framework, the evaluation package will provide data and m
 * Tools for validating one or more candidate models against one or more baseline models.
 * Tools for visualizing metrics for a more in-depth analysis of model performance.
 
+### Workflow
+The user defines the following:
+* Data source (or data loading function).
+* [Optional] Data processing function to prepare the data for evaluation (e.g. normalizing numerical features).
+* [Optional] (PyTorch or sklearn) trained model configuration.
+* Evaluation metrics to compute.
+* [Optional] Features or values for slicing the data.
+* Configurations for visualizing the results.
+
+The evaluation workflow is as follows:
+1. Ingest the data from the data source.
+2. [Optional] Apply the data processing function to prepare the data for inference (feature handling/extraction). Keep the raw data.
+3. [Optional] Run the data through the model to generate predictions.
+4. Compute the evaluation metrics on data slices and cache the results.
+5. Generate visualizations of the model performance.
+
+
 
 
 
