@@ -29,6 +29,47 @@ The evaluation workflow is as follows:
 5. Generate visualizations of the model performance.
 
 
+### Components
+* Evaluate package
+* Metrics
+
+This package includes functions and classes for computing metrics given arrays of targets and predictions.
+
+#### Specifications
+* The style for this package will mirror the [torchmetrics API](https://torchmetrics.readthedocs.io/en/stable/pages/implement.html#contributing-your-metric-to-torchmetrics) by extending sklearn.metrics functions such that (1) metrics can be computed with predictions in the form of logits and probabilities, including the ability to threshold the scores and select the top k scores (2) metrics can be accumulated over several batches. 
+* Following the torchmetrics style, this package will include a ‘functional’ subpackage where sklearn.metrics functions will be wrapped together with logic that supports (1). Each of the functions will be wrapped in a class, inheriting from a base class which provides a template for accumulating metric states over batches.
+* The metrics will only accept numerical targets and predictions as input. This means that the data must be transformed to numerical format prior to using the metrics.
+* Multidimensional inputs (more than 2 dimensions) are currently not supported.
+
+#### Supported metrics
+- Classification
+- Precision
+- Recall
+- Specificity
+- Fbeta (and F1) score
+- Accuracy
+- AUROC
+- ROC
+- Confusion matrix
+
+#### Issues
+* Support for distributed evaluation.
+* Data handling
+* Currently, data is mainly handled through the process API. Data can be ingested either using the query API or the cyclops.utils.file module, which includes functions for loading and saving CSV, parquet, pickle and npy files.
+* The process API provides data containers and functions that can be used to prepare the data for modeling and inference. 
+* Non-tabular data (predominantly image data) is currently handled via a torch.utils.data.Dataset object.
+* Supporting large datasets
+* Standardizing columns for computing metrics
+* Handling both continuous and retrospective data.
+* Handling non-tabular datasets.
+
+Evaluator
+The evaluator package 
+Specification
+Input: data, model, metrics, slice configuration
+Output: metric values
+
+
 
 
 
