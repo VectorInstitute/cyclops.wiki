@@ -9,14 +9,14 @@ As part of the CyclOps framework, the evaluation package will provide data and m
 
 * A suite of common evaluation metrics for machine learning models, including drift detection metrics and fairness/bias indicators (and the ability to define custom metrics).
 * The functionality for computing (and comparing) metrics on different slices of data (including the capacity for full-pass computation on large datasets and computing confidence intervals).
-* Tools for validating one or more candidate models against one or more baseline models.
+* Tools for comparing one or more candidate models against one or more baseline models.
 * Tools for visualizing metrics for a more in-depth analysis of model performance.
 
 ### Workflow
 The user defines the following:
 * Data source (or data loading function).
 * [Optional] Data processing function to prepare the data for evaluation (e.g. normalizing numerical features).
-* [Optional] (PyTorch or sklearn) trained model configuration.
+* [Optional] (PyTorch or scikit-learn) trained model configuration.
 * Evaluation metrics to compute.
 * [Optional] Features or values for slicing the data.
 * Configurations for visualizing the results.
@@ -30,29 +30,32 @@ The evaluation workflow is as follows:
 
 
 ### Components
-* Evaluate package
-* Metrics
+### Evaluate package
+#### Metrics
 
 This package includes functions and classes for computing metrics given arrays of targets and predictions.
 
-#### Specifications
-* The style for this package will mirror the [torchmetrics API](https://torchmetrics.readthedocs.io/en/stable/pages/implement.html#contributing-your-metric-to-torchmetrics) by extending sklearn.metrics functions such that (1) metrics can be computed with predictions in the form of logits and probabilities, including the ability to threshold the scores and select the top k scores (2) metrics can be accumulated over several batches. 
-* Following the torchmetrics style, this package will include a ‘functional’ subpackage where sklearn.metrics functions will be wrapped together with logic that supports (1). Each of the functions will be wrapped in a class, inheriting from a base class which provides a template for accumulating metric states over batches.
+##### Specifications
+* The style for this package will mirror the [torchmetrics API](https://torchmetrics.readthedocs.io/en/stable/pages/implement.html#contributing-your-metric-to-torchmetrics) by extending functions in the `sklearn.metrics` module such that (1) metrics can be computed with predictions in the form of logits and probabilities, including the ability to threshold the scores and select the top k scores (2) metrics can be accumulated over several batches. 
+* Following the torchmetrics style, this package will include a ‘functional’ subpackage where functions from `sklearn.metrics` will be wrapped together with logic that supports (1). Each of the functions will be wrapped in a class, inheriting from a base class which provides a template for accumulating metric states over batches.
 * The metrics will only accept numerical targets and predictions as input. This means that the data must be transformed to numerical format prior to using the metrics.
 * Multidimensional inputs (more than 2 dimensions) are currently not supported.
 
-#### Supported metrics
+##### Supported metrics
 - Classification
 - Precision
 - Recall
 - Specificity
 - Fbeta (and F1) score
 - Accuracy
-- AUROC
 - ROC
+- AUROC
+- AUPRC
 - Confusion matrix
+- Matthew's Correlation Coefficient
+- Threat Score
 
-#### Issues
+##### Issues
 * Support for distributed evaluation.
 * Data handling
 * Currently, data is mainly handled through the process API. Data can be ingested either using the query API or the cyclops.utils.file module, which includes functions for loading and saving CSV, parquet, pickle and npy files.
@@ -63,13 +66,43 @@ This package includes functions and classes for computing metrics given arrays o
 * Handling both continuous and retrospective data.
 * Handling non-tabular datasets.
 
-Evaluator
-The evaluator package 
-Specification
-Input: data, model, metrics, slice configuration
-Output: metric values
+#### Evaluator
+The evaluator class brings together the data and model(s) for evaluation purposes.
+
+##### Specifications
+* **Input:** Datasets(s), model(s), metric(s), slice configuration
+* **Output:** Metric values
+
+#### Visualizer
+
+## Models API
+
+### Overview
+The models package will provide a familiar scikit-learn estimator API for PyTorch and scikit-learn models. This will be achieved by using the decorator pattern and wrapper classes to dynamically extend the functionality of the models, providing enough flexibility to support for other ML/DL frameworks like TensorFlow in the future (by the CyclOps team or user). Overall, the models package will have the following features:
+
+* Reference implementations of published and established ML/DL network architectures as well as custom low-level building blocks that are used for creating such networks.
+* Wrapper classes that provide a uniform API for scikit-learn and PyTorch models (e.g. `fit` and `predict` functions).
 
 
+### Components
+
+#### Wrappers
+
+##### Specifications
+- All wrappers will support the following methods:
+
+    * `partial_fit`: Fit the model on the given data incrementally.
+    * `fit`: Fit the model on the given data.
+    * `predict`: Predict the output of the model for the given input.
+    * `predict_proba`: Return the output probabilities of the model output for the given input.
+    * `find_best`: Find the best model from hyperparameter search.
+    * `save_model`: Save model to file.
+    * `load_model`: Load a saved model.
+    * `get_params`: Get parameters for the wrapper.
+    * `set_params`: Set the parameters of the wrapper.
+
+
+#### Neural Nets
 
 
 
