@@ -61,16 +61,16 @@ This package includes functions and classes for computing metrics given arrays o
 * Currently, data is mainly handled through the process API. Data can be ingested either using the query API or the cyclops.utils.file module, which includes functions for loading and saving CSV, parquet, pickle and npy files.
 * The process API provides data containers and functions that can be used to prepare the data for modeling and inference. 
 * Non-tabular data (predominantly image data) is currently handled via a torch.utils.data.Dataset object.
-* Supporting large datasets
-* Standardizing columns for computing metrics
+* Supporting large datasets.
+* Standardizing columns for computing metrics.
 * Handling both continuous and retrospective data.
-* Handling non-tabular datasets.
+* Handling non-tabular datasets (e.g. medical images).
 
 #### Evaluator
 The evaluator class brings together the data and model(s) for evaluation purposes.
 
 ##### Specifications
-* **Input:** Datasets(s), model(s), metric(s), slice configuration
+* **Input:** Dataset, model(s), metric(s), slice configuration
 * **Output:** Metric values
 
 #### Visualizer
