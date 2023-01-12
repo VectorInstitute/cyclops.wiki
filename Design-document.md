@@ -1,6 +1,19 @@
 ## Introduction
 Welcome to the cyclops design document! In this document, we describe the design of the components and APIs of cyclops. This is a live document, and will be updated as the design and interfaces change.
 
+## Dataset
+
+### Potential Features
+- Support for different domains of data, including text, image/video and tabular data.
+- Scalable i.e. can handle large datasets.
+- Spliting.
+- Slicing.
+- Batching. For instance, a PyTorch DataLoader object should be able to make use of the Dataset object for batching.
+- Streaming.
+- Caching pre-processing operations.
+- Inverting some pre-processing operations.
+
+
 
 ## Evaluate API
 
