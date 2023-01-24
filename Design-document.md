@@ -1,7 +1,15 @@
 ## Introduction
 Welcome to the cyclops design document! In this document, we describe the design of the components and APIs of cyclops. This is a live document, and will be updated as the design and interfaces change.
 
+
 ## Dataset
+
+### Requirements:
+
+- Filter: Slice across attributes, basically get all rows based on filtering across one or multiple columns.
+- Support for different domains of data, including text, image/video and tabular data.
+- Batching, especially how well it integrates with filtering. (environmental study). 
+- Splitting
 
 ### Potential Features
 - Support for different domains of data, including text, image/video and tabular data.
@@ -13,7 +21,10 @@ Welcome to the cyclops design document! In this document, we describe the design
 - Caching pre-processing operations.
 - Inverting some pre-processing operations.
 
-
+### Ideas
+- MonAI for images + metadata
+- Move process API functionality into pre processing subpackage inside cyclops.dataset. So have transforms appropriate for each modality.
+- Another idea is to have cyclops.data package with the transforms, and main class that handles the different data modalities, and also have cyclops.dataset which has specific processing functions for datasets like THP, MIMIC, etc.  
 
 ## Evaluate API
 
@@ -116,6 +127,8 @@ The models package will provide a familiar scikit-learn estimator API for PyTorc
 
 
 #### Neural Nets
+
+
 
 
 
