@@ -5,7 +5,7 @@ Welcome to the cyclops design document! In this document, we describe the design
 # Packages
 
 ```diff
-## ``query`` package
++ ``query`` package
 ```
 
 ## ``data`` package
