@@ -1,8 +1,13 @@
 ## Introduction
+
 Welcome to the cyclops design document! In this document, we describe the design of the components and APIs of cyclops. This is a live document, and will be updated as the design and interfaces change.
 
 
-## Dataset
+## ``query`` package
+
+
+
+## ``data`` package
 
 ### Requirements:
 
@@ -26,7 +31,7 @@ Welcome to the cyclops design document! In this document, we describe the design
 - Move process API functionality into pre processing subpackage inside cyclops.dataset. So have transforms appropriate for each modality.
 - Another idea is to have cyclops.data package with the transforms, and main class that handles the different data modalities, and also have cyclops.dataset which has specific processing functions for datasets like THP, MIMIC, etc.  
 
-## Evaluate API
+## ``evaluate`` package
 
 ### Overview
 As part of the CyclOps framework, the evaluation package will provide data and model analysis tools that will allow users (machine learning engineers and data scientists) to evaluate their machine learning models on different data slices rigorously. The goal of the package is to provide an evaluation tool for health use cases, which has similar functionality as the [TensorFlow model analysis library](https://www.tensorflow.org/tfx/model_analysis/get_started) and has the following features:
@@ -54,7 +59,6 @@ The evaluation workflow is as follows:
 
 
 ### Components
-### Evaluate package
 #### Metrics
 
 This package includes functions and classes for computing metrics given arrays of targets and predictions.
@@ -97,9 +101,7 @@ The evaluator class brings together the data and model(s) for evaluation purpose
 * **Input:** Dataset, model(s), metric(s), slice configuration
 * **Output:** Metric values
 
-#### Visualizer
-
-## Models API
+## ``models`` package
 
 ### Overview
 The models package will provide a familiar scikit-learn estimator API for PyTorch and scikit-learn models. This will be achieved by using the decorator pattern and wrapper classes to dynamically extend the functionality of the models, providing enough flexibility to support for other ML/DL frameworks like TensorFlow in the future (by the CyclOps team or user). Overall, the models package will have the following features:
@@ -126,7 +128,7 @@ The models package will provide a familiar scikit-learn estimator API for PyTorc
     * `set_params`: Set the parameters of the wrapper.
 
 
-## Report package
+## ``report`` package
 
 ### Overview
 
