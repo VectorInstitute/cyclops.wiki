@@ -126,7 +126,70 @@ The models package will provide a familiar scikit-learn estimator API for PyTorc
     * `set_params`: Set the parameters of the wrapper.
 
 
-#### Neural Nets
+## Report package
+
+### Overview
+
+The core offerings of the CyclOps framework are rigorous evaluation and monitoring of machine learning models/datasets. Reports are an essential component of these core offerings as they provide an easy-to-understand, visual overview of the model performance across various axes (e.g. time, sub-population, different metrics) as well as dataset shift. In other words, a report provides machine learning engineers, data scientists and other decision makers with information to decide if a model in production is operating within desired margins.
+
+### Functional Requirements
+* Build on the [model card](https://arxiv.org/pdf/1810.03993.pdf) framework as they are more generally accepted (e.g. [UNICEF](https://unicef.github.io/ooi-toolkit-ds/privacy-ethics/model-card/)). 
+* See [Hugging Face landscape analysis](https://huggingface.co/docs/hub/model-card-landscape-analysis) for an overview of documentation frameworks in ML. [IBM’s Factsheets](https://arxiv.org/pdf/1911.08293.pdf) is notable.
+* Support the inclusion of multiple graphs/plots, tables and rich media (e.g. image)
+* Support the comparison of two or more models on various factors, including versions (e.g. same model architecture trained with different hyperparameters)
+* Time (e.g. snapshots of model performance over time).
+* Support the merging of two full reports or sections of reports.
+
+* Example 1: A user creates a report with only evaluation results, dataset drift test results are added at a later point.
+* Example 2: Reports generated at different points in time are merged to create a new report that shows trends in model performance.
+
+### Non-Functional Requirements
+* Easy to understand for different stakeholders (technical and non-technical).
+Flexible. 
+* Easy for software/ML developers to customize (even if cosmetic) for their use-case.
+* Easy to adapt as the standards for reporting in ML evolves (e.g. moving towards system cards).
+* Able to handle many plots/tables in the report.
+* Portable output (small file size) even with many plots/tables/rich media (METRIC: can it be sent as email attachment?).
+* Two types of data in reports: Experimental (Fairness Indicators, Drift Experiments) and Testing (Pass/Fail criterion with thresholds.)
+
+### Some Challenges
+* Some fields can be filled in automatically while others require human input.
+* Access management to different sections (e.g. proprietary model architecture accessible internally but not accessible publicly, while results are publicly available)? -> One solution is to create different templates for different viewers/stakeholders.
+
+### Environmental Scan
+* Model Card Generation Tools
+- [Hugging Face Model Card](https://huggingface.co/docs/hub/model-cards)
+- Tech stack
+- Schema: Markdown
+- Math typesetting (LaTeX): KaTeX
+
+### Other notes
+- Includes additional metadata (separate from the model card) that provides better integration with the Hugging Face hub.
+- Supports [tracking and reporting the carbon footprint](https://huggingface.co/docs/hub/model-cards-co2) of an ML model (https://mlco2.github.io/impact/)
+- Supports linking arxiv paper related to a model/dataset.
+- Supports writing model card to LaTeX
+- [Model Card Toolkit (Google)](https://github.com/tensorflow/model-card-toolkit)
+
+#### Tech stack
+- Schema: Protobuf/JSON
+- Template Engine: Jinja
+- [VerifyML](https://github.com/cylynx/verifyml)
+- Tech stack: Same as the Model Card Toolkit for the backend. Includes [frontend](https://report.verifyml.com/model_card).
+
+### Template Engine
+- [Jinja](https://github.com/pallets/jinja)
+- [Lit-html](https://github.com/lit/lit)
+- Schema Definition, Serialization and Deserialization
+- [Protocol buffers](https://github.com/protocolbuffers/protobuf)
+- [Pydantic](https://docs.pydantic.dev/)
+- JSON
+
+### Integration with CyclOps
+- Query API
+Info on data source(s).
+
+- Process API
+Info on transforms.
 
 
 
