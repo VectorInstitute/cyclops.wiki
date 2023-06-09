@@ -4,9 +4,9 @@ Welcome to the cyclops design document! In this document, we describe the design
 
 # Packages
 
-## ``query`` package
+## Query
 
-## ``data`` package
+## Data
 
 ### Requirements:
 
