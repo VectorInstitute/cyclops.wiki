@@ -24,5 +24,5 @@ This page shows you what we're working on, what we're about to work on, and what
 ***
 
 ### Ideas for a rainy day
-* Workflow orchestrator to build pipelines between Cyclops packages
+* Workflow orchestrator to build pipelines between packages
 * Support for additional use cases like predicting pathologies and patient readmission 
