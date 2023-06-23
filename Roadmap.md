@@ -13,13 +13,12 @@ This page shows you what we're working on, what we're about to work on, and what
 
 ### Apr - Jun 2023
 * Evaluation report
-* Interactive plots
 
 ### July - Sep 2023
 * More fairness metrics
 
 ### Oct - Dec 2023
-* Monitoring support
+* Monitoring report
 
 ***
 
