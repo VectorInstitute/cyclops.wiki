@@ -9,7 +9,7 @@ Got a feature idea? Let us know by [opening a GitHub issue](https://github.com/V
 Thanks for popping by!
 
 
-## Apr - Jun 2023
+## July - Sep 2023
 ### Evaluation reports
 
 Summary: Evaluation reports will provide machine learning engineers, data scientists and other decision makers with a visual way to evaluate models on clinical prediction tasks. 
@@ -19,7 +19,6 @@ Intended outcome: The reports will provide metrics and plots that allow practiti
 How it will work: The reports will be built using the model card framework. Practitioners will be able to interact with graphs, plots, and tables, as well as compare two or more models on various factors including versions and time.
 
 
-## July - Sep 2023
 ### More fairness metrics
 
 Summary: Expand functionality for fairness metrics with equity measurement.
