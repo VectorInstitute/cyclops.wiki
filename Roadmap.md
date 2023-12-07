@@ -24,9 +24,9 @@ How it will work: The reports will be built using the model card framework. Prac
 Summary: Expand functionality for fairness metrics with equity measurement.
 
 ## Oct - Dec 2023
-### Monitoring reports
+### Model reports
 
-Summary: Monitoring reports will explain the source of detected dataset shifts and provide estimates of model degradation to a clinical team.
+Summary: Model reports will explain the source of detected dataset shifts and provide estimates of model degradation to a clinical team.
 
 Intended outcome: Currently, a shortcoming of the monitor API is that while it can detect data distribution shifts, it cannot explain the source of the shifts. Along with detection of dataset shift, it is important for a clinical team to know when the shift can degrade model performance.
 
