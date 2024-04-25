@@ -14,4 +14,5 @@ Here are some demonstrations of using model report and monitoring:
 <img width="1170" alt="model_parameters" src="https://github.com/VectorInstitute/cyclops/assets/8986523/97c1bb21-0afa-4474-9341-cce1ddd79f85">
 <img width="1153" alt="overview_metrics" src="https://github.com/VectorInstitute/cyclops/assets/8986523/23d2c7ac-1551-4e9b-9d30-9286ea5cdf3c">
 <img width="1070" alt="overview_performance" src="https://github.com/VectorInstitute/cyclops/assets/8986523/f71cf618-caac-46f7-9221-48d6a71dc1a6">
-<img width="844" alt="slicing" src="https://github.com/VectorInstitute/cyclops/assets/8986523/fc47e0d7-a229-4c58-aea4-11d73aa1bcde">
+![slicing](https://github.com/VectorInstitute/cyclops/assets/8986523/416170db-1265-42a3-a3c1-d34558b72b65)
+
