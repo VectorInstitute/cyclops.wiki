@@ -13,7 +13,7 @@ Thanks for popping by!
 * Updated user guide documentation
 * Alerts
 * Confidence intervals
-* Clinician view
+* Clinician view for model report
 * Improved plot slicing
 * Sample sizes included in plots
 
