@@ -9,28 +9,17 @@ Got a feature idea? Let us know by [opening a GitHub issue](https://github.com/V
 Thanks for popping by!
 
 
-## July - Sep 2023
-### Evaluation reports
+## Apr - Jun 2024
+* Updated user guide documentation
+* Alerts
+* Confidence intervals
+* Clinician view
+* Improved plot slicing
+* Sample sizes included in plots
 
-Summary: Evaluation reports will provide machine learning engineers, data scientists and other decision makers with a visual way to evaluate models on clinical prediction tasks. 
+_[Responsible AI in Healthcare event in Toronto on May 13, 2024](https://vectorinstitute.swoogo.com/ai-in-healthcare-2024/5457505?ref=1-16&mc_cid=e261a84b53&mc_eid=70ffae5fde&i=ADDZZqZnito8o5T3iRB3y1Uq0j0mLIW3)_
 
-Intended outcome: The reports will provide metrics and plots that allow practitioners to assess model performance. Reports provide an easy-to-understand, visual overview of model performance across various axes (e.g. time, sub-population, different metrics). Practitioners can use the information to decide if a model in production is operating within desired margins. 
-
-How it will work: The reports will be built using the model card framework. Practitioners will be able to interact with graphs, plots, and tables, as well as compare two or more models on various factors including versions and time.
-
-
-### More fairness metrics
-
-Summary: Expand functionality for fairness metrics with equity measurement.
-
-## Oct - Dec 2023
-### Model reports
-
-Summary: Model reports will explain the source of detected dataset shifts and provide estimates of model degradation to a clinical team.
-
-Intended outcome: Currently, a shortcoming of the monitor API is that while it can detect data distribution shifts, it cannot explain the source of the shifts. Along with detection of dataset shift, it is important for a clinical team to know when the shift can degrade model performance.
-
-How it will work: We are considering an approach described in [this paper](https://arxiv.org/pdf/2212.02742.pdf) that could provide estimates of model degradation and detected shift. 
+_CyclOps workshop for data scientists - June 2024, stay tuned!_
 
 ## Ideas for a rainy day
 
