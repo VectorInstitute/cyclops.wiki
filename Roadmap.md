@@ -19,7 +19,7 @@ Thanks for popping by!
 
 _[Responsible AI in Healthcare event in Toronto on May 13, 2024](https://vectorinstitute.swoogo.com/ai-in-healthcare-2024/5457505?ref=1-16&mc_cid=e261a84b53&mc_eid=70ffae5fde&i=ADDZZqZnito8o5T3iRB3y1Uq0j0mLIW3)_
 
-_CyclOps workshop for data scientists - June 2024, stay tuned!_
+_CyclOps workshop for data scientists - June 20, 2024, email us if you'd like to attend!_
 
 ## Ideas for a rainy day
 
